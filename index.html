@@ -4,7 +4,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Портфолио Константина Волкова">
 
     <title>Константин Волков — Портфолио</title>
 
@@ -23,9 +22,10 @@
 
 <body>
 
-    <!-- Шапка сайта -->
-    <header class="main-header">
-        <div class="container header-container">
+    <div class="container">
+
+        <!-- Шапка сайта -->
+        <header class="main-header">
 
             <img
                 class="main-logo"
@@ -36,25 +36,39 @@
             >
 
             <nav class="main-nav" aria-label="Основное меню">
-                <a href="#about">Обо мне</a>
-                <a href="#skills">Навыки</a>
-                <a href="#interests">Интересы</a>
-                <a href="#contacts">Контакты</a>
+
+                <a class="main-nav__item" href="#about">
+                    Обо мне
+                </a>
+
+                <a class="main-nav__item" href="#skills">
+                    Навыки
+                </a>
+
+                <a class="main-nav__item" href="#interests">
+                    Интересы
+                </a>
+
+                <a class="main-nav__item" href="#contacts">
+                    Контакты
+                </a>
+
             </nav>
 
-        </div>
-    </header>
+        </header>
 
-    <!-- Основное содержимое -->
-    <main class="main-content">
-        <div class="container">
+        <main class="main-content">
 
-            <!-- Обо мне -->
-            <section id="about" class="about-me">
+            <!-- Имя, профессия и фотография -->
+            <section class="intro">
 
-                <h1>Константин Волков</h1>
+                <div class="intro-title">
 
-                <p class="profession">Программист</p>
+                    <h1>Константин Волков</h1>
+
+                    <p class="profession">Программист</p>
+
+                </div>
 
                 <img
                     class="profile-photo"
@@ -64,50 +78,63 @@
                     height="400"
                 >
 
+            </section>
+
+            <!-- Обо мне -->
+            <section id="about" class="about-me">
+
                 <h2>Пара слов обо мне</h2>
 
-                <p>Привет ✌</p>
+                <div class="text-wrapper">
 
-                <p>
-                    В данный момент я учусь в МФ МГТУ
-                    им. Н. Э. Баумана по направлению
-                    «Программная инженерия».
-                </p>
+                    <p>Привет ✌</p>
 
-                <p>
-                    На данный момент у меня нет опыта работы.
-                </p>
+                    <p>
+                        В данный момент я учусь в МФ МГТУ
+                        им. Н. Э. Баумана по направлению
+                        «Программная инженерия».
+                    </p>
+
+                    <p>
+                        На данный момент у меня нет опыта работы.
+                    </p>
+
+                </div>
 
             </section>
 
             <!-- Навыки -->
             <section id="skills" class="skills">
 
-                <h2>Мои навыки</h2>
+                <div class="skills-header">
 
-                <div class="skills-sort">
+                    <h2>Мои навыки</h2>
 
-                    <span>Сортировать:</span>
+                    <div class="skills-sort">
 
-                    <button
-                        class="sort-btn"
-                        type="button"
-                        data-type="name"
-                    >
-                        по названию
-                    </button>
+                        <span>Сортировать:</span>
 
-                    <button
-                        class="sort-btn"
-                        type="button"
-                        data-type="level"
-                    >
-                        по уровню
-                    </button>
+                        <button
+                            class="sort-btn"
+                            type="button"
+                            data-type="name"
+                        >
+                            по названию
+                        </button>
+
+                        <button
+                            class="sort-btn"
+                            type="button"
+                            data-type="level"
+                        >
+                            по уровню
+                        </button>
+
+                    </div>
 
                 </div>
 
-                <!-- Заполняется через JavaScript -->
+                <!-- Список генерируется через JavaScript -->
                 <dl class="skill-list"></dl>
 
             </section>
@@ -117,12 +144,16 @@
 
                 <h2>Мои интересы</h2>
 
-                <p>
-                    Занимаюсь спортом. Хожу в зал
-                    и играю в баскетбол.
-                    В свободное время смотрю аниме
-                    и играю в компьютерные игры.
-                </p>
+                <div class="text-wrapper">
+
+                    <p>
+                        Занимаюсь спортом. Хожу в зал
+                        и играю в баскетбол.
+                        В свободное время смотрю аниме
+                        и играю в компьютерные игры.
+                    </p>
+
+                </div>
 
             </section>
 
@@ -131,25 +162,28 @@
 
                 <h2>Мои контакты</h2>
 
-                <!-- Телефон и почта с CSS-иконками -->
                 <ul class="contact-list">
 
                     <li class="contact-item">
+
                         <a
                             class="contact-link contact-phone"
                             href="tel:+79991234567"
                         >
                             +7 999 123-45-67
                         </a>
+
                     </li>
 
                     <li class="contact-item">
+
                         <a
                             class="contact-link contact-email"
                             href="mailto:email@mail.ru"
                         >
                             email@mail.ru
                         </a>
+
                     </li>
 
                 </ul>
@@ -158,6 +192,7 @@
                 <ul class="social-list">
 
                     <li>
+
                         <a
                             class="social-link social-vk"
                             href="https://vk.com/"
@@ -165,9 +200,11 @@
                             rel="noopener noreferrer"
                             aria-label="ВКонтакте"
                         ></a>
+
                     </li>
 
                     <li>
+
                         <a
                             class="social-link social-telegram"
                             href="https://t.me/"
@@ -175,9 +212,11 @@
                             rel="noopener noreferrer"
                             aria-label="Telegram"
                         ></a>
+
                     </li>
 
                     <li>
+
                         <a
                             class="social-link social-github"
                             href="https://github.com/"
@@ -185,20 +224,26 @@
                             rel="noopener noreferrer"
                             aria-label="GitHub"
                         ></a>
+
                     </li>
 
                 </ul>
 
             </section>
 
-        </div>
-    </main>
+        </main>
 
-    <!-- Футер вне внешнего container -->
+    </div>
+
+    <!-- Футер за пределами основного контейнера -->
     <footer class="main-footer">
+
         <div class="container footer-container">
+
             <p>Константин Волков</p>
+
         </div>
+
     </footer>
 
     <script src="js/script.js"></script>
