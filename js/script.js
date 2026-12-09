@@ -66,6 +66,7 @@ const skills = {
             parentElement.append(skillItem, skillLevel);
 
         });
+
     },
 
     // Универсальный метод сортировки
@@ -95,7 +96,9 @@ const skills = {
 
         // Перерисовываем список
         this.generateList(parentElement);
+
     }
+
 };
 
 
@@ -113,7 +116,9 @@ function getComparer(prop) {
         }
 
         return 0;
+
     };
+
 }
 
 
@@ -165,6 +170,78 @@ sortBtnsBlock.addEventListener("click", (e) => {
         });
 
         target.classList.add("active");
+
+    }
+
+});
+
+
+// =========================================
+// Работа 2.6.2. Переключение темы сайта
+// =========================================
+
+
+// Получаем чекбокс со страницы
+const themeCheckbox = document.querySelector(".switch-checkbox");
+
+
+// Восстанавливаем сохранённую тему
+try {
+
+    themeCheckbox.checked =
+        localStorage.getItem("theme") === "light";
+
+} catch (error) {
+
+    themeCheckbox.checked = false;
+
+}
+
+
+// Функция переключения темы
+function applyTheme() {
+
+    // Проверяем состояние чекбокса
+    if (themeCheckbox.checked) {
+
+        // Если галочка установлена,
+        // удаляем класс тёмной темы
+        document.body.classList.remove("dark-theme");
+
+    } else {
+
+        // Если галочка снята,
+        // добавляем класс тёмной темы
+        document.body.classList.add("dark-theme");
+
+    }
+
+}
+
+
+// Устанавливаем тему при загрузке страницы
+applyTheme();
+
+
+// Обработчик события изменения чекбокса
+themeCheckbox.addEventListener("change", () => {
+
+    // Переключаем тему
+    applyTheme();
+
+    // Сохраняем выбранную тему
+    try {
+
+        localStorage.setItem(
+            "theme",
+            themeCheckbox.checked ? "light" : "dark"
+        );
+
+    } catch (error) {
+
+        // Переключение работает даже в том случае,
+        // если localStorage недоступен
+
     }
 
 });

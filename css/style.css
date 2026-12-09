@@ -7,6 +7,13 @@
     --background-color: #FFFFFF;
 }
 
+/* Работа 2.6.1. Цветовые переменные тёмной темы */
+
+.dark-theme {
+    --text-color: #CCCCCC;
+    --background-color: #031923;
+}
+
 /* Общие стили */
 
 *,
@@ -441,6 +448,18 @@ section {
     background-image: url("../img/mail.svg");
 }
 
+/* Иконка телефона для тёмной темы */
+
+.dark-theme .contact-phone {
+    background-image: url("../img/dark-theme/phone.svg");
+}
+
+/* Иконка почты для тёмной темы */
+
+.dark-theme .contact-email {
+    background-image: url("../img/dark-theme/email.svg");
+}
+
 /* Наведение на контакты */
 
 .contact-link:hover {
@@ -498,6 +517,12 @@ section {
     transition: background-color 0.3s ease;
 }
 
+/* Социальные кнопки для тёмной темы */
+
+.dark-theme .social-link {
+    background-color: #CCCCCC;
+}
+
 /* Иконка ВКонтакте */
 
 .social-vk {
@@ -518,11 +543,13 @@ section {
 
 /* Наведение на социальные кнопки */
 
-.social-link:hover {
+.social-link:hover,
+.dark-theme .social-link:hover {
     background-color: var(--accent-color);
 }
 
-.social-link:active {
+.social-link:active,
+.dark-theme .social-link:active {
     background-color: var(--accent-color);
 }
 
@@ -558,9 +585,95 @@ section {
     text-align: left;
 }
 
+/* Работа 2.6.2. Переключатель темы */
+
+.switch {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+
+    width: 60px;
+    height: 34px;
+
+    z-index: 10;
+}
+
+/* Скрываем стандартный чекбокс */
+
+.switch-checkbox {
+    width: 0;
+    height: 0;
+    opacity: 0;
+}
+
+/* Основа переключателя */
+
+.switch-slider {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    border-radius: 34px;
+    background-color: #CCCCCC;
+
+    cursor: pointer;
+    transition: 0.4s;
+}
+
+/* Круглая кнопка переключателя */
+
+.switch-slider::before {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    top: 0;
+    bottom: 0;
+
+    height: 40px;
+    width: 40px;
+
+    margin: auto 0;
+
+    border: 1px solid #CCCCCC;
+    border-radius: 50%;
+
+    background-color: #FFFFFF;
+    background-image: url("../img/dark-theme/moon.svg");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 24px;
+
+    transition: 0.4s;
+}
+
+/* Переключатель в активном состоянии */
+
+.switch-checkbox:checked + .switch-slider::before {
+    transform: translateX(24px);
+
+    background-color: #FFFFFF;
+    background-image: url("../img/dark-theme/sun.svg");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 24px;
+}
+
+/* Фокус переключателя */
+
+.switch-checkbox:focus-visible + .switch-slider {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 4px;
+}
+
 /* Адаптивность */
 
 @media (max-width: 1024px) {
+
     .intro {
         gap: 40px;
     }
@@ -573,9 +686,11 @@ section {
     h1 {
         font-size: 48px;
     }
+
 }
 
 @media (max-width: 768px) {
+
     .main-header {
         flex-direction: column;
         align-items: flex-start;
@@ -641,4 +756,5 @@ section {
         padding-top: 30px;
         padding-bottom: 30px;
     }
+
 }
