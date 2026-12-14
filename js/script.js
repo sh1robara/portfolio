@@ -1,4 +1,3 @@
-
 const skills = {
 
     // Данные о навыках
@@ -31,7 +30,7 @@ const skills = {
     // Генерация списка навыков
     generateList(parentElement) {
 
-        // Очищаем список перед генерацией
+        // Очищаем список
         parentElement.innerHTML = "";
 
         this.data.forEach((skill) => {
@@ -43,7 +42,7 @@ const skills = {
 
             skillItem.textContent = skill.name;
 
-            // Добавляем иконку через JavaScript
+            // Добавляем иконку
             skillItem.style.backgroundImage =
                 `url("img/${skill.icon}")`;
 
@@ -204,14 +203,12 @@ function applyTheme() {
     // Проверяем состояние чекбокса
     if (themeCheckbox.checked) {
 
-        // Если галочка установлена,
-        // удаляем класс тёмной темы
+        // Включаем светлую тему
         document.body.classList.remove("dark-theme");
 
     } else {
 
-        // Если галочка снята,
-        // добавляем класс тёмной темы
+        // Включаем тёмную тему
         document.body.classList.add("dark-theme");
 
     }

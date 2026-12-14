@@ -1,9 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
     <title>Константин Волков — Портфолио</title>
 
@@ -27,15 +27,35 @@
         <!-- Шапка сайта -->
         <header class="main-header">
 
-            <img
-                class="main-logo"
-                src="img/main-logo.svg"
-                alt="Логотип"
-                width="60"
-                height="60"
-            >
+            <!-- ТИ-1.7. Обёртка логотипа и кнопки -->
+            <div class="main-header-wrap">
 
-            <nav class="main-nav" aria-label="Основное меню">
+                <img
+                    class="main-logo"
+                    src="img/main-logo.svg"
+                    alt="Логотип"
+                    width="60"
+                    height="60"
+                >
+
+                <button
+                    class="nav-btn nav-btn_close"
+                    type="button"
+                    aria-controls="main-nav"
+                    aria-expanded="true"
+                >
+                    <span class="visually-hidden">
+                        Закрыть меню
+                    </span>
+                </button>
+
+            </div>
+
+            <nav
+                id="main-nav"
+                class="main-nav"
+                aria-label="Основное меню"
+            >
 
                 <a class="main-nav__item" href="#about">
                     Обо мне
@@ -235,7 +255,7 @@
 
     </div>
 
-    <!-- Футер за пределами основного контейнера -->
+    <!-- Футер -->
     <footer class="main-footer">
 
         <div class="container footer-container">
@@ -246,7 +266,7 @@
 
     </footer>
 
-    <!-- Работа 2.6.2. Переключатель темы -->
+    <!-- Переключатель темы -->
     <label class="switch">
 
         <input
