@@ -1,0 +1,23 @@
+
+[
+    {
+        "name": "HTML",
+        "level": 70,
+        "icon": "skill=html.svg"
+    },
+    {
+        "name": "CSS",
+        "level": 40,
+        "icon": "skill=css.svg"
+    },
+    {
+        "name": "Python",
+        "level": 50,
+        "icon": "skillpython.svg"
+    },
+    {
+        "name": "C++",
+        "level": 10,
+        "icon": "skill=c++.svg"
+    }
+]

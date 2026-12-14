@@ -1,9 +1,11 @@
+
 /* Цветовые переменные */
 
 :root {
     --text-color: #222222;
     --accent-color: #0BA69B;
     --background-color: #FFFFFF;
+    --error-color: #C62828;
 }
 
 /* Тёмная тема */
@@ -11,6 +13,7 @@
 .dark-theme {
     --text-color: #CCCCCC;
     --background-color: #031923;
+    --error-color: #FF8585;
 }
 
 /* Общие стили */
@@ -27,12 +30,20 @@ html {
 
 body {
     margin: 0;
+
     font-family: "Open Sans", Arial, sans-serif;
     font-size: 20px;
     font-weight: 400;
     line-height: 1.5;
+
     color: var(--text-color);
     background-color: var(--background-color);
+}
+
+/* Скрытие элементов */
+
+[hidden] {
+    display: none !important;
 }
 
 /* Основной контейнер */
@@ -40,7 +51,7 @@ body {
 .container {
     width: 100%;
     max-width: 1280px;
-    min-width: 320px;
+
     margin: 0 auto;
     padding: 0 20px;
 }
@@ -50,6 +61,7 @@ body {
 h1 {
     margin: 0;
     margin-bottom: 20px;
+
     font-size: 60px;
     font-weight: 700;
     line-height: 1.1;
@@ -58,6 +70,7 @@ h1 {
 h2 {
     margin: 0;
     margin-bottom: 40px;
+
     font-size: 30px;
     font-weight: 700;
     line-height: 1.2;
@@ -65,6 +78,7 @@ h2 {
 
 h3 {
     margin: 0;
+
     font-size: 24px;
     font-weight: 700;
     line-height: 1.2;
@@ -86,6 +100,7 @@ p + p {
 a {
     color: var(--accent-color);
     text-decoration: none;
+
     transition: color 0.3s ease;
 }
 
@@ -104,22 +119,19 @@ a:focus-visible {
     display: flex;
     align-items: center;
     gap: 40px;
+
     padding-top: 60px;
     margin-bottom: 120px;
-}
-
-/* Обёртка логотипа и кнопки меню */
-
-.main-header-wrap {
-    flex-shrink: 0;
 }
 
 /* Логотип */
 
 .main-logo {
     display: block;
+
     width: 60px;
     height: 60px;
+
     flex-shrink: 0;
     object-fit: contain;
 }
@@ -136,36 +148,21 @@ a:focus-visible {
 
 .main-nav__item {
     padding: 10px 15px;
+
     font-size: 20px;
     font-weight: 400;
     line-height: 1.2;
+
     color: var(--text-color);
     text-decoration: none;
 }
 
-.main-nav__item:hover,
-.main-nav__item:active {
+.main-nav__item:hover {
     color: var(--accent-color);
 }
 
-/* Кнопка мобильного меню */
-
-.nav-btn {
-    display: none;
-}
-
-/* Визуально скрытый текст */
-
-.visually-hidden {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
+.main-nav__item:active {
+    color: var(--accent-color);
 }
 
 /* Основное содержимое */
@@ -196,14 +193,16 @@ section {
     min-width: 0;
 }
 
-/* Профессия */
+/* Подзаголовок */
 
 .profession {
     margin: 0;
+
     font-family: "Open Sans", Arial, sans-serif;
     font-size: 38px;
     font-weight: 400;
     line-height: 1.2;
+
     color: var(--accent-color);
 }
 
@@ -211,12 +210,17 @@ section {
 
 .profile-photo {
     display: block;
+
     width: 400px;
     height: 400px;
+
     margin: 0;
+
     flex-shrink: 0;
+
     border: none;
     border-radius: 50%;
+
     object-fit: cover;
     object-position: center;
 }
@@ -247,6 +251,7 @@ section {
     align-items: center;
     flex-wrap: wrap;
     gap: 20px;
+
     margin-bottom: 40px;
 }
 
@@ -261,6 +266,7 @@ section {
     align-items: center;
     flex-wrap: wrap;
     gap: 15px;
+
     margin: 0;
 }
 
@@ -272,18 +278,23 @@ section {
     line-height: 1;
 }
 
-/* Кнопки сортировки */
+/* Кнопки сортировки и повторной загрузки */
 
-.sort-btn {
-    padding: 6px 10px 10px;
+.sort-btn,
+.retry-btn {
+    padding: 6px 10px 10px 10px;
+
     font-family: "Open Sans", Arial, sans-serif;
     font-size: 20px;
     font-weight: 400;
     line-height: 1;
+
     color: var(--accent-color);
     background-color: var(--background-color);
+
     border: 1px solid var(--accent-color);
     border-radius: 10px;
+
     cursor: pointer;
 
     transition:
@@ -291,18 +302,80 @@ section {
         background-color 0.3s ease;
 }
 
-/* Состояния кнопок */
+/* Наведение на кнопки */
 
-.sort-btn:hover,
-.sort-btn:active,
+.sort-btn:not(:disabled):hover,
+.retry-btn:not(:disabled):hover {
+    color: var(--background-color);
+    background-color: var(--accent-color);
+}
+
+/* Нажатие на кнопки */
+
+.sort-btn:not(:disabled):active,
+.retry-btn:not(:disabled):active {
+    color: var(--background-color);
+    background-color: var(--accent-color);
+}
+
+/* Выбранная кнопка сортировки */
+
 .sort-btn.active {
     color: var(--background-color);
     background-color: var(--accent-color);
 }
 
-.sort-btn:focus-visible {
+/* Фокус кнопок */
+
+.sort-btn:focus-visible,
+.retry-btn:focus-visible {
     outline: 1px solid var(--text-color);
     outline-offset: 4px;
+}
+
+/* Работа 2.7. Заблокированные кнопки */
+
+.sort-btn:disabled,
+.retry-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+
+    color: var(--accent-color);
+    background-color: var(--background-color);
+}
+
+/* Работа 2.7. Сообщение о загрузке */
+
+.skills-loading {
+    margin: 0;
+    padding: 20px 0;
+
+    font-size: 20px;
+    color: var(--accent-color);
+}
+
+/* Работа 2.7. Блок ошибки загрузки */
+
+.skills-error {
+    padding: 20px;
+
+    border: 1px solid var(--error-color);
+    border-radius: 10px;
+}
+
+/* Текст ошибки */
+
+.skills-error p {
+    margin-bottom: 20px;
+
+    color: var(--error-color);
+}
+
+/* Кнопка повторной загрузки */
+
+.retry-btn {
+    padding: 12px 20px;
+    line-height: 1.2;
 }
 
 /* Список навыков */
@@ -310,6 +383,7 @@ section {
 .skill-list {
     margin: 0;
     padding: 0;
+
     line-height: 1;
 }
 
@@ -318,9 +392,11 @@ section {
 .skill-item {
     margin: 0;
     padding: 5px 0 5px 38px;
+
     font-size: 20px;
     font-weight: 400;
     line-height: 1.2;
+
     background-position: left center;
     background-repeat: no-repeat;
     background-size: 30px;
@@ -331,8 +407,10 @@ section {
 .skill-level {
     margin: 4px 0 20px;
     padding: 2px;
+
     border: 1px solid var(--accent-color);
     border-radius: 16px;
+
     background-color: var(--background-color);
 }
 
@@ -344,8 +422,10 @@ section {
 
 .skill-level div {
     height: 14px;
+
     border-radius: 8px;
     background-color: var(--accent-color);
+
     font-size: 0;
     line-height: 1;
 }
@@ -369,33 +449,41 @@ section {
     align-items: center;
     flex-wrap: wrap;
     gap: 30px;
+
     margin: 0;
     margin-bottom: 40px;
     padding: 0;
+
     list-style: none;
 }
 
 .contact-item {
     margin: 0;
     padding: 0;
+
     list-style: none;
 }
 
-/* Контактные ссылки */
+/* Общий класс контактных ссылок */
 
 .contact-link {
     display: inline-flex;
     align-items: center;
+
     min-height: 30px;
     padding-left: 35px;
+
     font-size: 20px;
     font-weight: 400;
     line-height: 1.2;
+
     color: var(--text-color);
     text-decoration: none;
+
     background-repeat: no-repeat;
     background-position: left center;
     background-size: 24px 24px;
+
     transition: color 0.3s ease;
 }
 
@@ -421,9 +509,12 @@ section {
     background-image: url("../img/dark-theme/email.svg");
 }
 
-/* Состояния контактных ссылок */
+/* Наведение на контакты */
 
-.contact-link:hover,
+.contact-link:hover {
+    color: var(--accent-color);
+}
+
 .contact-link:active {
     color: var(--accent-color);
 }
@@ -440,31 +531,38 @@ section {
     align-items: center;
     flex-wrap: wrap;
     gap: 20px;
+
     margin: 0;
     padding: 0;
+
     list-style: none;
 }
 
 .social-list li {
     margin: 0;
     padding: 0;
+
     list-style: none;
 }
 
-/* Социальные кнопки */
+/* Общий класс социальных кнопок */
 
 .social-link {
     display: flex;
     justify-content: center;
     align-items: center;
+
     width: 50px;
     height: 50px;
+
     border: 1px solid var(--accent-color);
     border-radius: 50%;
+
     background-color: var(--background-color);
     background-repeat: no-repeat;
     background-position: center;
     background-size: 24px 24px;
+
     transition: background-color 0.3s ease;
 }
 
@@ -492,10 +590,13 @@ section {
     background-image: url("../img/social=github.svg");
 }
 
-/* Состояния социальных кнопок */
+/* Наведение на социальные кнопки */
 
 .social-link:hover,
-.dark-theme .social-link:hover,
+.dark-theme .social-link:hover {
+    background-color: var(--accent-color);
+}
+
 .social-link:active,
 .dark-theme .social-link:active {
     background-color: var(--accent-color);
@@ -510,17 +611,23 @@ section {
 
 .main-footer {
     width: 100%;
+
     padding-top: 50px;
     padding-bottom: 50px;
+
     color: var(--background-color);
     background-color: var(--text-color);
 }
+
+/* Контейнер футера */
 
 .footer-container {
     display: flex;
     align-items: center;
     justify-content: flex-start;
 }
+
+/* Текст футера */
 
 .main-footer p {
     margin: 0;
@@ -533,8 +640,10 @@ section {
     position: fixed;
     bottom: 20px;
     right: 20px;
+
     width: 60px;
     height: 34px;
+
     z-index: 10;
 }
 
@@ -550,12 +659,15 @@ section {
 
 .switch-slider {
     position: absolute;
+
     top: 0;
     left: 0;
     right: 0;
     bottom: 0;
+
     border-radius: 34px;
     background-color: #CCCCCC;
+
     cursor: pointer;
     transition: 0.4s;
 }
@@ -564,27 +676,35 @@ section {
 
 .switch-slider::before {
     content: "";
+
     position: absolute;
+
     left: 0;
     top: 0;
     bottom: 0;
+
     height: 40px;
     width: 40px;
+
     margin: auto 0;
+
     border: 1px solid #CCCCCC;
     border-radius: 50%;
+
     background-color: #FFFFFF;
     background-image: url("../img/dark-theme/moon.svg");
     background-repeat: no-repeat;
     background-position: center;
     background-size: 24px;
+
     transition: 0.4s;
 }
 
-/* Активное состояние переключателя */
+/* Светлая тема */
 
 .switch-checkbox:checked + .switch-slider::before {
     transform: translateX(24px);
+
     background-color: #FFFFFF;
     background-image: url("../img/dark-theme/sun.svg");
     background-repeat: no-repeat;
@@ -592,271 +712,108 @@ section {
     background-size: 24px;
 }
 
+/* Фокус переключателя */
+
 .switch-checkbox:focus-visible + .switch-slider {
     outline: 2px solid var(--accent-color);
     outline-offset: 4px;
 }
 
+/* Адаптивность */
 
-/* ========================================= */
-/* ТИ-1.7. Адаптивная вёрстка Desktop First   */
-/* ========================================= */
+@media (max-width: 1024px) {
 
+    .intro {
+        gap: 40px;
+    }
 
-/* Планшет — Tablet Landscape 1024px */
-
-@media screen and (max-width: 1024px) {
-
-    body {
-        font-size: 16px;
+    .profile-photo {
+        width: 300px;
+        height: 300px;
     }
 
     h1 {
-        font-size: 50px;
+        font-size: 48px;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .main-header {
+        flex-direction: column;
+        align-items: flex-start;
+
+        padding-top: 30px;
+        margin-bottom: 60px;
+
+        gap: 20px;
+    }
+
+    .main-nav {
+        gap: 15px;
+    }
+
+    .main-nav__item {
+        padding: 5px 0;
+        font-size: 16px;
+    }
+
+    section {
+        margin-bottom: 60px;
+    }
+
+    .intro {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 30px;
+    }
+
+    h1 {
+        font-size: 38px;
     }
 
     h2 {
-        font-size: 24px;
-    }
-
-    h3 {
-        font-size: 18px;
+        font-size: 26px;
+        margin-bottom: 25px;
     }
 
     .profession {
         font-size: 28px;
     }
 
-    .main-nav__item,
-    .skills-sort span,
-    .sort-btn,
-    .skill-item,
-    .contact-link {
-        font-size: 16px;
-    }
-
-    .main-header {
-        margin-bottom: 80px;
-    }
-
-    section {
-        margin-bottom: 80px;
-    }
-
-    .intro {
-        gap: 30px;
-    }
-
     .profile-photo {
         width: 250px;
         height: 250px;
-    }
-}
-
-
-/* Телефон — Mobile Landscape 650px */
-
-@media screen and (max-width: 650px) {
-
-    /* Размеры шрифтов */
-
-    body {
-        font-size: 14px;
+        max-width: 100%;
     }
 
-    h1 {
-        font-size: 32px;
-        margin-bottom: 10px;
+    .skills-header {
+        flex-direction: column;
+        align-items: flex-start;
     }
 
-    h2 {
-        font-size: 20px;
-        margin-bottom: 20px;
-    }
-
-    h3 {
+    .sort-btn,
+    .retry-btn {
         font-size: 16px;
     }
 
-    .profession {
-        font-size: 20px;
+    .skills-error {
+        padding: 15px;
     }
 
-    .main-nav__item,
-    .skills-sort span,
-    .sort-btn,
-    .skill-item,
-    .contact-link {
-        font-size: 14px;
+    .skills-loading,
+    .skills-error p {
+        font-size: 16px;
     }
-
-    /* Отступы между секциями */
-
-    section {
-        margin-bottom: 50px;
-    }
-
-    /* Шапка сайта */
-
-    .main-header {
-        flex-direction: column;
-        padding-top: 20px;
-        margin-bottom: 50px;
-        gap: 20px;
-    }
-
-    /* Обёртка логотипа и кнопки */
-
-    .main-header-wrap {
-        width: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-    }
-
-    /* Размер логотипа */
-
-    .main-logo {
-        width: 40px;
-        height: 40px;
-    }
-
-    /* Вертикальное меню */
-
-    .main-nav {
-        flex-direction: column;
-        width: 100%;
-    }
-
-    .main-nav__item {
-        padding: 15px 20px;
-        text-align: center;
-    }
-
-    /* Кнопка мобильного меню */
-
-    .nav-btn {
-        display: block;
-        width: 30px;
-        height: 30px;
-        padding: 0;
-        border: 0;
-        background-color: transparent;
-        background-repeat: no-repeat;
-        background-position: center;
-        background-size: contain;
-        cursor: pointer;
-    }
-
-    /* Кнопка закрытия меню */
-
-    .nav-btn_close {
-        background-image:
-            url("../img/menu-btn/close.svg");
-    }
-
-    /* Кнопка открытия меню */
-
-    .nav-btn_open {
-        background-image:
-            url("../img/menu-btn/burger.svg");
-    }
-
-    .nav-btn:focus-visible {
-        outline: 2px solid var(--accent-color);
-        outline-offset: 4px;
-    }
-
-    /* Блок с фотографией */
-
-    .intro {
-        flex-direction: column-reverse;
-        align-items: center;
-        gap: 30px;
-        text-align: center;
-    }
-
-    .profile-photo {
-        width: 150px;
-        height: 150px;
-    }
-
-    .intro-title {
-        width: 100%;
-    }
-
-    /* Шапка блока навыков */
-
-    .skills-header {
-        margin-bottom: 20px;
-        gap: 15px;
-    }
-
-    .skills-sort {
-        gap: 10px;
-    }
-
-    /* Контакты */
 
     .contact-list {
-        margin-bottom: 20px;
         gap: 20px;
     }
-
-    .contact-link {
-        padding-top: 5px;
-        padding-bottom: 5px;
-    }
-
-    /* Футер */
 
     .main-footer {
         padding-top: 30px;
         padding-bottom: 30px;
     }
-}
 
-
-/* Дополнительный брейкпойнт — 380px */
-
-@media screen and (max-width: 380px) {
-
-    .skills-header {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .skills-sort {
-        width: 100%;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 5px;
-    }
-
-    .sort-btn {
-        width: 100%;
-        text-align: center;
-    }
-}
-
-
-/* Телефон — Mobile Portrait 360px */
-
-@media screen and (max-width: 360px) {
-
-    /* Вертикальное расположение контактов */
-
-    .contact-list {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 10px;
-        margin-bottom: 15px;
-    }
-
-    /* Перенос социальных кнопок */
-
-    .social-list {
-        flex-wrap: wrap;
-        gap: 15px;
-    }
 }

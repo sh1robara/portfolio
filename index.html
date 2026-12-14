@@ -1,9 +1,9 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Константин Волков — Портфолио</title>
 
@@ -27,35 +27,15 @@
         <!-- Шапка сайта -->
         <header class="main-header">
 
-            <!-- ТИ-1.7. Обёртка логотипа и кнопки -->
-            <div class="main-header-wrap">
-
-                <img
-                    class="main-logo"
-                    src="img/main-logo.svg"
-                    alt="Логотип"
-                    width="60"
-                    height="60"
-                >
-
-                <button
-                    class="nav-btn nav-btn_close"
-                    type="button"
-                    aria-controls="main-nav"
-                    aria-expanded="true"
-                >
-                    <span class="visually-hidden">
-                        Закрыть меню
-                    </span>
-                </button>
-
-            </div>
-
-            <nav
-                id="main-nav"
-                class="main-nav"
-                aria-label="Основное меню"
+            <img
+                class="main-logo"
+                src="img/main-logo.svg"
+                alt="Логотип"
+                width="60"
+                height="60"
             >
+
+            <nav class="main-nav" aria-label="Основное меню">
 
                 <a class="main-nav__item" href="#about">
                     Обо мне
@@ -138,6 +118,7 @@
                             class="sort-btn"
                             type="button"
                             data-type="name"
+                            disabled
                         >
                             по названию
                         </button>
@@ -146,6 +127,7 @@
                             class="sort-btn"
                             type="button"
                             data-type="level"
+                            disabled
                         >
                             по уровню
                         </button>
@@ -154,7 +136,29 @@
 
                 </div>
 
-                <!-- Список генерируется через JavaScript -->
+                <!-- Работа 2.7. Сообщение о загрузке -->
+                <p class="skills-loading" role="status">
+                    Загрузка навыков...
+                </p>
+
+                <!-- Работа 2.7. Сообщение об ошибке -->
+                <div class="skills-error" hidden>
+
+                    <p role="alert">
+                        Не удалось загрузить список навыков.
+                        Попробуйте ещё раз.
+                    </p>
+
+                    <button
+                        class="retry-btn"
+                        type="button"
+                    >
+                        Повторить загрузку
+                    </button>
+
+                </div>
+
+                <!-- Список генерируется после загрузки JSON -->
                 <dl class="skill-list"></dl>
 
             </section>
@@ -266,7 +270,7 @@
 
     </footer>
 
-    <!-- Переключатель темы -->
+    <!-- Переключатель темы из работы 2.6 -->
     <label class="switch">
 
         <input
