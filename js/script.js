@@ -1,129 +1,65 @@
-
-// =========================================
-// Получаем необходимые элементы страницы
-// =========================================
-
-// Список навыков
 const skillList = document.querySelector("dl.skill-list");
-
-// Блок сортировки
-const sortBtnsBlock = document.querySelector(".skills-sort");
-
-// Кнопки сортировки
-const sortButtons = sortBtnsBlock.querySelectorAll(".sort-btn");
-
-// Сообщение о загрузке
+const sortButtonsContainer = document.querySelector(".skills-sort");
+const sortButtons = sortButtonsContainer.querySelectorAll(".sort-btn");
 const skillsLoading = document.querySelector(".skills-loading");
-
-// Блок ошибки
 const skillsError = document.querySelector(".skills-error");
-
-// Кнопка повторной загрузки
 const retryButton = document.querySelector(".retry-btn");
+const skillsDataUrl = "db/skills.json";
 
-// Путь к JSON-файлу
-const skillsUrl = "db/skills.json";
-
-
-// =========================================
-// Объект навыков
-// =========================================
+/* Загрузка, отображение и сортировка навыков */
 
 const skills = {
 
-    // Данные теперь загружаются из JSON-файла
     data: [],
-
-    // Текущий режим сортировки
     sortMode: null,
-
-    // Состояние загрузки
     isLoading: false,
-
-
-    // =====================================
-    // Работа 2.7. Получение данных с сервера
-    // =====================================
 
     getData(url) {
 
-        // Не допускаем повторного запроса
-        // во время загрузки
         if (this.isLoading) {
             return;
         }
 
         this.isLoading = true;
-
-        // Очищаем старые данные
         this.data = [];
-
-        // Сбрасываем режим сортировки
         this.sortMode = null;
 
-        // Очищаем список навыков
         skillList.innerHTML = "";
-
-        // Показываем сообщение о загрузке
         skillsLoading.hidden = false;
-
-        // Скрываем сообщение об ошибке
         skillsError.hidden = true;
-
-        // Блокируем кнопку повторной загрузки
         retryButton.disabled = true;
 
-        // Блокируем кнопки сортировки
         sortButtons.forEach((button) => {
-
             button.disabled = true;
-
             button.classList.remove("active");
-
         });
 
-        // Выполняем GET-запрос
         return fetch(url)
 
-            // Обрабатываем ответ сервера
             .then((response) => {
 
-                // Проверяем успешность запроса
                 if (!response.ok) {
-
                     throw new Error(
                         `Ошибка HTTP: ${response.status}`
                     );
-
                 }
 
-                // Преобразуем JSON в JavaScript
                 return response.json();
 
             })
 
-            // Работаем с полученными данными
             .then((data) => {
 
-                // Проверяем, что получили массив
                 if (!Array.isArray(data)) {
-
                     throw new Error(
                         "Полученные данные не являются массивом"
                     );
-
                 }
 
-                // Проверяем, что массив не пустой
                 if (data.length === 0) {
-
-                    throw new Error(
-                        "Список навыков пуст"
-                    );
-
+                    throw new Error("Список навыков пуст");
                 }
 
-                // Проверяем структуру данных
                 const isValid = data.every((skill) => {
 
                     return skill !== null &&
@@ -137,165 +73,108 @@ const skills = {
                 });
 
                 if (!isValid) {
-
                     throw new Error(
                         "Некорректный формат данных навыков"
                     );
-
                 }
 
-                // Записываем полученные данные
-                // в свойство объекта skills
                 this.data = data;
-
-                // Генерируем список навыков
                 this.generateList(skillList);
 
-                // Разблокируем кнопки сортировки
                 sortButtons.forEach((button) => {
-
                     button.disabled = false;
-
                 });
 
             })
 
-            // Обрабатываем ошибки
             .catch((error) => {
 
-                // Выводим ошибку в консоль
                 console.error(
                     "Не удалось загрузить навыки:",
                     error.message
                 );
 
-                // Очищаем данные
                 this.data = [];
-
-                // Очищаем список
                 skillList.innerHTML = "";
-
-                // Показываем сообщение об ошибке
                 skillsError.hidden = false;
 
-                // Блокируем сортировку
                 sortButtons.forEach((button) => {
-
                     button.disabled = true;
-
                 });
 
             })
 
-            // Выполняется после завершения запроса
             .finally(() => {
 
-                // Скрываем сообщение о загрузке
                 skillsLoading.hidden = true;
-
-                // Разблокируем повторную загрузку
                 retryButton.disabled = false;
-
-                // Запрос завершён
                 this.isLoading = false;
 
             });
 
     },
 
-
-    // =====================================
-    // Генерация списка навыков
-    // =====================================
-
     generateList(parentElement) {
 
-        // Очищаем список перед генерацией
         parentElement.innerHTML = "";
 
         this.data.forEach((skill) => {
 
-            // Создаём название навыка
             const skillItem = document.createElement("dt");
 
             skillItem.classList.add("skill-item");
-
             skillItem.textContent = skill.name;
-
-            // Добавляем иконку
             skillItem.style.backgroundImage =
                 `url("img/${skill.icon}")`;
 
-            // Создаём элемент уровня навыка
             const skillLevel = document.createElement("dd");
 
             skillLevel.classList.add("skill-level");
 
-            // Создаём полоску прогресса
             const skillProgress = document.createElement("div");
 
             skillProgress.style.width = `${skill.level}%`;
-
             skillProgress.textContent = `${skill.level}%`;
 
-            // Добавляем полоску внутрь dd
             skillLevel.append(skillProgress);
-
-            // Добавляем элементы на страницу
             parentElement.append(skillItem, skillLevel);
 
         });
 
     },
 
-
-    // =====================================
-    // Универсальный метод сортировки
-    // =====================================
-
     sortList(type, parentElement) {
 
-        // Если данные отсутствуют,
-        // сортировку не выполняем
         if (this.data.length === 0 || this.isLoading) {
             return;
         }
 
-        // Если выбран новый тип сортировки
         if (this.sortMode !== type) {
 
             this.data.sort(getComparer(type));
-
             this.sortMode = type;
 
         } else {
 
-            // Повторное нажатие на ту же кнопку
             this.data.reverse();
 
         }
 
-        // Перерисовываем список
         this.generateList(parentElement);
 
     }
 
 };
 
+function getComparer(property) {
 
-// =========================================
-// Функция сравнения объектов
-// =========================================
+    return function(firstSkill, secondSkill) {
 
-function getComparer(prop) {
-
-    return function(a, b) {
-
-        if (a[prop] < b[prop]) {
+        if (firstSkill[property] < secondSkill[property]) {
             return -1;
         }
 
-        if (a[prop] > b[prop]) {
+        if (firstSkill[property] > secondSkill[property]) {
             return 1;
         }
 
@@ -305,89 +184,47 @@ function getComparer(prop) {
 
 }
 
+/* Обработка событий сортировки и загрузки */
 
-// =========================================
-// Обработка нажатий на кнопки сортировки
-// =========================================
+sortButtonsContainer.addEventListener("click", (event) => {
 
-sortBtnsBlock.addEventListener("click", (e) => {
+    const selectedButton = event.target.closest(".sort-btn");
 
-    const target = e.target;
-
-    // Проверяем, что нажата кнопка
     if (
-        target.nodeName === "BUTTON" &&
-        !target.disabled &&
-        skills.data.length > 0 &&
-        !skills.isLoading
+        !selectedButton ||
+        selectedButton.disabled ||
+        skills.data.length === 0 ||
+        skills.isLoading
     ) {
-
-        // Определяем тип сортировки
-        switch (target.dataset.type) {
-
-            case "name":
-
-                skills.sortList("name", skillList);
-
-                break;
-
-            case "level":
-
-                skills.sortList("level", skillList);
-
-                break;
-
-            default:
-
-                return;
-
-        }
-
-        // Убираем выделение со всех кнопок
-        sortButtons.forEach((button) => {
-
-            button.classList.remove("active");
-
-        });
-
-        // Выделяем выбранную кнопку
-        target.classList.add("active");
-
+        return;
     }
 
+    const sortType = selectedButton.dataset.type;
+
+    if (sortType !== "name" && sortType !== "level") {
+        return;
+    }
+
+    skills.sortList(sortType, skillList);
+
+    sortButtons.forEach((button) => {
+        button.classList.remove("active");
+    });
+
+    selectedButton.classList.add("active");
+
 });
-
-
-// =========================================
-// Работа 2.7. Повторная загрузка данных
-// =========================================
 
 retryButton.addEventListener("click", () => {
-
-    skills.getData(skillsUrl);
-
+    skills.getData(skillsDataUrl);
 });
 
+skills.getData(skillsDataUrl);
 
-// =========================================
-// Работа 2.7. Первоначальная загрузка данных
-// =========================================
+/* Переключение темы */
 
-// Вместо непосредственной генерации списка
-// сначала получаем данные с сервера
-
-skills.getData(skillsUrl);
-
-
-// =========================================
-// Работа 2.6. Переключение темы сайта
-// =========================================
-
-// Получаем чекбокс со страницы
 const themeCheckbox = document.querySelector(".switch-checkbox");
 
-
-// Восстанавливаем сохранённую тему
 try {
 
     themeCheckbox.checked =
@@ -399,37 +236,21 @@ try {
 
 }
 
-
-// Функция переключения темы
 function applyTheme() {
 
-    // Проверяем состояние чекбокса
-    if (themeCheckbox.checked) {
-
-        // Включаем светлую тему
-        document.body.classList.remove("dark-theme");
-
-    } else {
-
-        // Включаем тёмную тему
-        document.body.classList.add("dark-theme");
-
-    }
+    document.body.classList.toggle(
+        "dark-theme",
+        !themeCheckbox.checked
+    );
 
 }
 
-
-// Устанавливаем тему при загрузке страницы
 applyTheme();
 
-
-// Обработчик события изменения чекбокса
 themeCheckbox.addEventListener("change", () => {
 
-    // Переключаем тему
     applyTheme();
 
-    // Сохраняем выбранную тему
     try {
 
         localStorage.setItem(
@@ -439,8 +260,10 @@ themeCheckbox.addEventListener("change", () => {
 
     } catch (error) {
 
-        // Переключение работает даже в том случае,
-        // если localStorage недоступен
+        console.warn(
+            "Не удалось сохранить выбранную тему:",
+            error.message
+        );
 
     }
 

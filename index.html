@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -24,18 +23,29 @@
 
     <div class="container">
 
-        <!-- Шапка сайта -->
         <header class="main-header">
 
-            <img
-                class="main-logo"
-                src="img/main-logo.svg"
-                alt="Логотип"
-                width="60"
-                height="60"
-            >
+            <div class="main-header-wrap">
 
-            <nav class="main-nav" aria-label="Основное меню">
+                <img
+                    class="main-logo"
+                    src="img/main-logo.svg"
+                    alt="Логотип"
+                    width="60"
+                    height="60"
+                >
+
+                <button
+                    class="nav-btn nav-btn_close"
+                    type="button"
+                    aria-label="Закрыть меню"
+                    aria-controls="main-nav"
+                    aria-expanded="true"
+                ></button>
+
+            </div>
+
+            <nav id="main-nav" class="main-nav" aria-label="Основное меню">
 
                 <a class="main-nav__item" href="#about">
                     Обо мне
@@ -59,7 +69,6 @@
 
         <main class="main-content">
 
-            <!-- Имя, профессия и фотография -->
             <section class="intro">
 
                 <div class="intro-title">
@@ -80,7 +89,6 @@
 
             </section>
 
-            <!-- Обо мне -->
             <section id="about" class="about-me">
 
                 <h2>Пара слов обо мне</h2>
@@ -103,7 +111,6 @@
 
             </section>
 
-            <!-- Навыки -->
             <section id="skills" class="skills">
 
                 <div class="skills-header">
@@ -136,12 +143,10 @@
 
                 </div>
 
-                <!-- Работа 2.7. Сообщение о загрузке -->
                 <p class="skills-loading" role="status">
                     Загрузка навыков...
                 </p>
 
-                <!-- Работа 2.7. Сообщение об ошибке -->
                 <div class="skills-error" hidden>
 
                     <p role="alert">
@@ -149,21 +154,16 @@
                         Попробуйте ещё раз.
                     </p>
 
-                    <button
-                        class="retry-btn"
-                        type="button"
-                    >
+                    <button class="retry-btn" type="button">
                         Повторить загрузку
                     </button>
 
                 </div>
 
-                <!-- Список генерируется после загрузки JSON -->
                 <dl class="skill-list"></dl>
 
             </section>
 
-            <!-- Интересы -->
             <section id="interests" class="interests">
 
                 <h2>Мои интересы</h2>
@@ -181,7 +181,6 @@
 
             </section>
 
-            <!-- Контакты -->
             <section id="contacts" class="contacts">
 
                 <h2>Мои контакты</h2>
@@ -212,7 +211,6 @@
 
                 </ul>
 
-                <!-- Социальные сети -->
                 <ul class="social-list">
 
                     <li>
@@ -259,7 +257,6 @@
 
     </div>
 
-    <!-- Футер -->
     <footer class="main-footer">
 
         <div class="container footer-container">
@@ -270,7 +267,6 @@
 
     </footer>
 
-    <!-- Переключатель темы из работы 2.6 -->
     <label class="switch">
 
         <input
