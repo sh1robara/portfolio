@@ -6,7 +6,7 @@ const skillsError = document.querySelector(".skills-error");
 const retryButton = document.querySelector(".retry-btn");
 const skillsDataUrl = "db/skills.json";
 
-/* Загрузка, отображение и сортировка навыков */
+/* Загрузка и сортировка навыков */
 
 const skills = {
 
@@ -50,14 +50,8 @@ const skills = {
 
             .then((data) => {
 
-                if (!Array.isArray(data)) {
-                    throw new Error(
-                        "Полученные данные не являются массивом"
-                    );
-                }
-
-                if (data.length === 0) {
-                    throw new Error("Список навыков пуст");
+                if (!Array.isArray(data) || data.length === 0) {
+                    throw new Error("Некорректный список навыков");
                 }
 
                 const isValid = data.every((skill) => {
@@ -184,7 +178,7 @@ function getComparer(property) {
 
 }
 
-/* Обработка событий сортировки и загрузки */
+/* Обработка событий */
 
 sortButtonsContainer.addEventListener("click", (event) => {
 
@@ -221,7 +215,7 @@ retryButton.addEventListener("click", () => {
 
 skills.getData(skillsDataUrl);
 
-/* Переключение темы */
+/* Переключение цветовой темы */
 
 const themeCheckbox = document.querySelector(".switch-checkbox");
 
