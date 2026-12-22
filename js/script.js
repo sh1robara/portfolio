@@ -6,16 +6,14 @@ const skillsError = document.querySelector(".skills-error");
 const retryButton = document.querySelector(".retry-btn");
 const skillsDataUrl = "db/skills.json";
 
-/* Загрузка и сортировка навыков */
+/* Загрузка, генерация и сортировка навыков */
 
 const skills = {
-
     data: [],
     sortMode: null,
     isLoading: false,
 
     getData(url) {
-
         if (this.isLoading) {
             return;
         }
@@ -35,9 +33,7 @@ const skills = {
         });
 
         return fetch(url)
-
             .then((response) => {
-
                 if (!response.ok) {
                     throw new Error(
                         `Ошибка HTTP: ${response.status}`
@@ -45,17 +41,14 @@ const skills = {
                 }
 
                 return response.json();
-
             })
 
             .then((data) => {
-
                 if (!Array.isArray(data) || data.length === 0) {
                     throw new Error("Некорректный список навыков");
                 }
 
                 const isValid = data.every((skill) => {
-
                     return skill !== null &&
                         typeof skill === "object" &&
                         typeof skill.name === "string" &&
@@ -63,7 +56,6 @@ const skills = {
                         typeof skill.level === "number" &&
                         skill.level >= 0 &&
                         skill.level <= 100;
-
                 });
 
                 if (!isValid) {
@@ -78,11 +70,9 @@ const skills = {
                 sortButtons.forEach((button) => {
                     button.disabled = false;
                 });
-
             })
 
             .catch((error) => {
-
                 console.error(
                     "Не удалось загрузить навыки:",
                     error.message
@@ -95,25 +85,19 @@ const skills = {
                 sortButtons.forEach((button) => {
                     button.disabled = true;
                 });
-
             })
 
             .finally(() => {
-
                 skillsLoading.hidden = true;
                 retryButton.disabled = false;
                 this.isLoading = false;
-
             });
-
     },
 
     generateList(parentElement) {
-
         parentElement.innerHTML = "";
 
         this.data.forEach((skill) => {
-
             const skillItem = document.createElement("dt");
 
             skillItem.classList.add("skill-item");
@@ -132,38 +116,36 @@ const skills = {
 
             skillLevel.append(skillProgress);
             parentElement.append(skillItem, skillLevel);
-
         });
-
     },
 
     sortList(type, parentElement) {
-
         if (this.data.length === 0 || this.isLoading) {
             return;
         }
 
         if (this.sortMode !== type) {
-
             this.data.sort(getComparer(type));
             this.sortMode = type;
 
-        } else {
+            if (type === "name") {
+                console.log("Отсортировали данные по имени");
+            } else {
+                console.log("Отсортировали данные по уровню");
+            }
 
+        } else {
             this.data.reverse();
 
+            console.log("Инвертировали порядок сортировки");
         }
 
         this.generateList(parentElement);
-
     }
-
 };
 
 function getComparer(property) {
-
     return function(firstSkill, secondSkill) {
-
         if (firstSkill[property] < secondSkill[property]) {
             return -1;
         }
@@ -173,40 +155,42 @@ function getComparer(property) {
         }
 
         return 0;
-
     };
-
 }
 
-/* Обработка событий */
+/* Обработчики событий сортировки */
 
 sortButtonsContainer.addEventListener("click", (event) => {
-
-    const selectedButton = event.target.closest(".sort-btn");
+    const target = event.target;
 
     if (
-        !selectedButton ||
-        selectedButton.disabled ||
-        skills.data.length === 0 ||
-        skills.isLoading
+        target.nodeName !== "BUTTON" ||
+        target.disabled ||
+        skills.isLoading ||
+        skills.data.length === 0
     ) {
         return;
     }
 
-    const sortType = selectedButton.dataset.type;
+    switch (target.dataset.type) {
+        case "name":
+            skills.sortList("name", skillList);
+            break;
 
-    if (sortType !== "name" && sortType !== "level") {
-        return;
+        case "level":
+            skills.sortList("level", skillList);
+            break;
+
+        default:
+            console.log("Неизвестная кнопка");
+            return;
     }
-
-    skills.sortList(sortType, skillList);
 
     sortButtons.forEach((button) => {
         button.classList.remove("active");
     });
 
-    selectedButton.classList.add("active");
-
+    target.classList.add("active");
 });
 
 retryButton.addEventListener("click", () => {
@@ -220,45 +204,33 @@ skills.getData(skillsDataUrl);
 const themeCheckbox = document.querySelector(".switch-checkbox");
 
 try {
-
     themeCheckbox.checked =
         localStorage.getItem("theme") === "light";
-
 } catch (error) {
-
     themeCheckbox.checked = false;
-
 }
 
 function applyTheme() {
-
     document.body.classList.toggle(
         "dark-theme",
         !themeCheckbox.checked
     );
-
 }
 
 applyTheme();
 
 themeCheckbox.addEventListener("change", () => {
-
     applyTheme();
 
     try {
-
         localStorage.setItem(
             "theme",
             themeCheckbox.checked ? "light" : "dark"
         );
-
     } catch (error) {
-
         console.warn(
             "Не удалось сохранить выбранную тему:",
             error.message
         );
-
     }
-
 });
