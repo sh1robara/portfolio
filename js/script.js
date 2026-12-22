@@ -1,4 +1,4 @@
-const skillList = document.querySelector("dl.skill-list");
+const skillList = document.querySelector(".skill-list");
 const sortButtonsContainer = document.querySelector(".skills-sort");
 const sortButtons = sortButtonsContainer.querySelectorAll(".sort-btn");
 const skillsLoading = document.querySelector(".skills-loading");
