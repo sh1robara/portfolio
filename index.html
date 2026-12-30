@@ -20,7 +20,6 @@
 
     <link rel="stylesheet" href="css/style.css">
 
-    <!-- Подключение JavaScript через defer -->
     <script src="js/script.js" defer></script>
 </head>
 
@@ -31,33 +30,29 @@
         <!-- Шапка сайта -->
         <header class="main-header">
 
-            <img
-                class="main-logo"
-                src="img/main-logo.svg"
-                alt="Логотип"
-                width="60"
-                height="60"
-            >
+            <img class="main-logo"
+                 src="img/main-logo.svg"
+                 alt="Логотип"
+                 width="60"
+                 height="60">
 
             <!-- Бургер и крестик -->
-            <button
-                class="burger"
-                type="button"
-                aria-label="Открыть меню"
-                aria-expanded="false"
-                aria-controls="main-nav"
-            >
+            <button class="burger"
+                    type="button"
+                    aria-label="Открыть меню"
+                    aria-expanded="false"
+                    aria-controls="main-nav">
+
                 <span aria-hidden="true"></span>
                 <span aria-hidden="true"></span>
                 <span aria-hidden="true"></span>
+
             </button>
 
             <!-- Главное меню -->
-            <nav
-                class="main-nav"
-                id="main-nav"
-                aria-label="Основное меню"
-            >
+            <nav class="main-nav"
+                 id="main-nav"
+                 aria-label="Основное меню">
 
                 <a class="main-nav__item" href="#about">
                     Обо мне
@@ -81,7 +76,7 @@
 
         <main class="main-content">
 
-            <!-- Имя, профессия и фотография -->
+            <!-- Первый экран -->
             <section class="intro">
 
                 <div class="intro-title">
@@ -92,13 +87,11 @@
 
                 </div>
 
-                <img
-                    class="profile-photo"
-                    src="img/photo_2026-11-15_18-24-41.jpg"
-                    alt="Фото Константина Волкова"
-                    width="400"
-                    height="400"
-                >
+                <img class="profile-photo"
+                     src="img/photo_2026-11-15_18-24-41.jpg"
+                     alt="Фото Константина Волкова"
+                     width="400"
+                     height="400">
 
             </section>
 
@@ -125,35 +118,30 @@
 
             </section>
 
-            <!-- Навыки -->
+            <!-- 2.4.1. Сортировка и 2.7. AJAX -->
             <section id="skills" class="skills">
 
                 <div class="skills-header">
 
                     <h2>Мои навыки</h2>
 
-                    <!-- Работа 2.4.1. Сортировка навыков -->
                     <div class="skills-sort">
 
                         <span>Сортировать:</span>
 
-                        <button
-                            class="sort-btn"
-                            type="button"
-                            data-type="name"
-                            aria-pressed="false"
-                            disabled
-                        >
+                        <button class="sort-btn"
+                                type="button"
+                                data-type="name"
+                                aria-pressed="false"
+                                disabled>
                             по названию
                         </button>
 
-                        <button
-                            class="sort-btn"
-                            type="button"
-                            data-type="level"
-                            aria-pressed="false"
-                            disabled
-                        >
+                        <button class="sort-btn"
+                                type="button"
+                                data-type="level"
+                                aria-pressed="false"
+                                disabled>
                             по уровню
                         </button>
 
@@ -161,12 +149,12 @@
 
                 </div>
 
-                <!-- Работа 2.7. Загрузка данных -->
+                <!-- Сообщение о загрузке -->
                 <p class="skills-loading" role="status">
                     Загрузка навыков...
                 </p>
 
-                <!-- Обработка ошибки загрузки -->
+                <!-- Сообщение об ошибке -->
                 <div class="skills-error" hidden>
 
                     <p role="alert">
@@ -179,7 +167,7 @@
 
                 </div>
 
-                <!-- Список генерируется после загрузки JSON -->
+                <!-- Список создаётся через JavaScript -->
                 <dl class="skill-list"></dl>
 
             </section>
@@ -211,10 +199,8 @@
 
                     <li class="contact-item">
 
-                        <a
-                            class="contact-link contact-phone"
-                            href="tel:+79991234567"
-                        >
+                        <a class="contact-link contact-phone"
+                           href="tel:+79991234567">
                             +7 999 123-45-67
                         </a>
 
@@ -222,10 +208,8 @@
 
                     <li class="contact-item">
 
-                        <a
-                            class="contact-link contact-email"
-                            href="mailto:email@mail.ru"
-                        >
+                        <a class="contact-link contact-email"
+                           href="mailto:email@mail.ru">
                             email@mail.ru
                         </a>
 
@@ -238,37 +222,34 @@
 
                     <li>
 
-                        <a
-                            class="social-link social-vk"
-                            href="https://vk.com/"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label="ВКонтакте"
-                        ></a>
+                        <a class="social-link social-vk"
+                           href="https://vk.com/"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           aria-label="ВКонтакте">
+                        </a>
 
                     </li>
 
                     <li>
 
-                        <a
-                            class="social-link social-telegram"
-                            href="https://t.me/"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label="Telegram"
-                        ></a>
+                        <a class="social-link social-telegram"
+                           href="https://t.me/"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           aria-label="Telegram">
+                        </a>
 
                     </li>
 
                     <li>
 
-                        <a
-                            class="social-link social-github"
-                            href="https://github.com/"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label="GitHub"
-                        ></a>
+                        <a class="social-link social-github"
+                           href="https://github.com/"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           aria-label="GitHub">
+                        </a>
 
                     </li>
 
@@ -280,12 +261,12 @@
 
     </div>
 
-    <!-- Футер -->
+    <!-- Подвал сайта -->
     <footer class="main-footer">
 
         <div class="container footer-container">
 
-            <p>Константин Волков</p>
+            <p>© Константин Волков</p>
 
         </div>
 
@@ -294,11 +275,9 @@
     <!-- Работа 2.6.2. Переключатель темы -->
     <label class="switch">
 
-        <input
-            class="switch-checkbox"
-            type="checkbox"
-            aria-label="Светлая тема"
-        >
+        <input class="switch-checkbox"
+               type="checkbox"
+               aria-label="Светлая тема">
 
         <span class="switch-slider" aria-hidden="true"></span>
 

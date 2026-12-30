@@ -3,31 +3,28 @@
 // Получение элементов страницы
 // =========================================
 
-// Получаем список навыков
 const skillList = document.querySelector("dl.skill-list");
 
-// Получаем блок кнопок сортировки
 const sortBtnsBlock = document.querySelector(".skills-sort");
 
-// Получаем кнопки сортировки
-const sortButtons = sortBtnsBlock.querySelectorAll(".sort-btn");
+const sortButtons =
+    sortBtnsBlock.querySelectorAll(".sort-btn");
 
-// Сообщение о загрузке
-const skillsLoading = document.querySelector(".skills-loading");
+const skillsLoading =
+    document.querySelector(".skills-loading");
 
-// Сообщение об ошибке
-const skillsError = document.querySelector(".skills-error");
+const skillsError =
+    document.querySelector(".skills-error");
 
-// Кнопка повторной загрузки
-const retryButton = document.querySelector(".retry-btn");
+const retryButton =
+    document.querySelector(".retry-btn");
 
-// Путь к JSON-файлу
 const skillsUrl = "db/skills.json";
 
 
-// Режим проверки сортировки для работы 2.4.1.
-// Для включения откройте index.html?debug=sort.
-// В обычном режиме лишних console.log нет (работа 2.7).
+// Режим проверки работы 2.4.1.
+// Для просмотра сообщений сортировки
+// откройте index.html?debug=sort.
 
 const debugSort =
     new URLSearchParams(location.search).get("debug") === "sort";
@@ -39,7 +36,7 @@ const debugSort =
 
 const skills = {
 
-    // Данные загружаются из JSON-файла
+    // Данные загружаются из JSON
     data: [],
 
     // Текущий режим сортировки
@@ -55,10 +52,9 @@ const skills = {
 
     generateList(parentElement) {
 
-        // Очищаем предыдущий список
+        // Очищаем старый список
         parentElement.innerHTML = "";
 
-        // Перебираем массив навыков
         this.data.forEach((skill) => {
 
             // Создаём название навыка
@@ -72,23 +68,20 @@ const skills = {
             skillItem.style.backgroundImage =
                 `url("img/${skill.icon}")`;
 
-            // Создаём шкалу навыка
+            // Создаём внешнюю шкалу
             const skillLevel = document.createElement("dd");
 
             skillLevel.classList.add("skill-level");
 
-            // Создаём внутреннюю полоску
+            // Создаём заполнение шкалы
             const skillProgress = document.createElement("div");
 
-            // Устанавливаем уровень навыка
             skillProgress.style.width = `${skill.level}%`;
 
             skillProgress.textContent = `${skill.level}%`;
 
-            // Добавляем полоску внутрь шкалы
             skillLevel.append(skillProgress);
 
-            // Добавляем элементы в список
             parentElement.append(skillItem, skillLevel);
 
         });
@@ -97,7 +90,7 @@ const skills = {
 
 
     // =====================================
-    // Работа 2.4.1. Сортировка навыков
+    // Работа 2.4.1. Сортировка
     // =====================================
 
     sortList(type, parentElement) {
@@ -107,16 +100,13 @@ const skills = {
             return;
         }
 
-        // Если выбран другой режим сортировки
+        // Если изменился режим сортировки
         if (this.sortMode !== type) {
 
-            // Сортируем массив
             this.data.sort(getComparer(type));
 
-            // Запоминаем режим сортировки
             this.sortMode = type;
 
-            // Сообщения для проверки работы 2.4.1
             if (debugSort) {
 
                 console.log(
@@ -143,41 +133,39 @@ const skills = {
 
         }
 
-        // Генерируем список заново
+        // Повторно генерируем список
         this.generateList(parentElement);
 
     },
 
 
     // =====================================
-    // Работа 2.7. Получение данных с сервера
+    // Работа 2.7. AJAX
     // =====================================
 
     getData(url) {
 
-        // Запрещаем повторный запрос во время загрузки
+        // Запрещаем повторный запрос
+        // во время загрузки
         if (this.isLoading) {
             return;
         }
 
         this.isLoading = true;
 
-        // Очищаем старые данные
+        // Сбрасываем данные
         this.data = [];
 
-        // Сбрасываем сортировку
         this.sortMode = null;
 
-        // Очищаем список
         skillList.innerHTML = "";
 
-        // Показываем загрузку
+        // Показываем сообщение о загрузке
         skillsLoading.hidden = false;
 
-        // Скрываем ошибку
+        // Скрываем сообщение об ошибке
         skillsError.hidden = true;
 
-        // Блокируем повторную загрузку
         retryButton.disabled = true;
 
         // Блокируем кнопки сортировки
@@ -192,13 +180,12 @@ const skills = {
         });
 
 
-        // Выполняем GET-запрос
+        // Отправляем GET-запрос
         return fetch(url)
 
-            // Обрабатываем ответ сервера
+            // Проверяем ответ сервера
             .then((response) => {
 
-                // Проверяем успешность запроса
                 if (!response.ok) {
 
                     throw new Error(
@@ -207,15 +194,15 @@ const skills = {
 
                 }
 
-                // Преобразуем JSON в JavaScript
+                // Преобразуем JSON
                 return response.json();
 
             })
 
-            // Обрабатываем полученные данные
+            // Обрабатываем данные
             .then((data) => {
 
-                // Проверяем структуру полученных данных
+                // Проверяем корректность данных
                 const valid =
                     Array.isArray(data) &&
                     data.length > 0 &&
@@ -237,10 +224,10 @@ const skills = {
 
                 }
 
-                // Записываем полученные данные
+                // Сохраняем полученные данные
                 this.data = data;
 
-                // Генерируем список навыков
+                // Генерируем список
                 this.generateList(skillList);
 
                 // Разблокируем сортировку
@@ -252,7 +239,7 @@ const skills = {
 
             })
 
-            // Обработка ошибок загрузки
+            // Обработка ошибки
             .catch((error) => {
 
                 console.error(
@@ -260,12 +247,11 @@ const skills = {
                     error.message
                 );
 
-                // Очищаем данные и список
                 this.data = [];
 
                 skillList.innerHTML = "";
 
-                // Показываем ошибку
+                // Показываем сообщение об ошибке
                 skillsError.hidden = false;
 
                 // Блокируем сортировку
@@ -277,15 +263,13 @@ const skills = {
 
             })
 
-            // Выполняется после завершения запроса
+            // Завершение запроса
             .finally(() => {
 
                 this.isLoading = false;
 
-                // Скрываем сообщение о загрузке
                 skillsLoading.hidden = true;
 
-                // Разблокируем повторную загрузку
                 retryButton.disabled = false;
 
             });
@@ -296,24 +280,21 @@ const skills = {
 
 
 // =========================================
-// Работа 2.4.1. Универсальная функция сравнения
+// Универсальная функция сравнения
 // =========================================
 
 function getComparer(prop) {
 
     return function (a, b) {
 
-        // Если первое значение меньше второго
         if (a[prop] < b[prop]) {
             return -1;
         }
 
-        // Если первое значение больше второго
         if (a[prop] > b[prop]) {
             return 1;
         }
 
-        // Если значения равны
         return 0;
 
     };
@@ -325,12 +306,11 @@ function getComparer(prop) {
 // Работа 2.4.1. Делегирование событий
 // =========================================
 
-// Назначаем один обработчик на весь блок сортировки
 sortBtnsBlock.addEventListener("click", (e) => {
 
     const target = e.target;
 
-    // Проверяем, что нажата именно кнопка
+    // Проверяем, что нажата кнопка
     if (
         target.nodeName !== "BUTTON" ||
         target.disabled ||
@@ -361,7 +341,7 @@ sortBtnsBlock.addEventListener("click", (e) => {
 
     }
 
-    // Выделяем активную кнопку сортировки
+    // Выделяем активную кнопку
     sortButtons.forEach((button) => {
 
         const active = button === target;
@@ -379,7 +359,7 @@ sortBtnsBlock.addEventListener("click", (e) => {
 
 
 // =========================================
-// Работа 2.7. Повторная загрузка данных
+// Повторная загрузка навыков
 // =========================================
 
 retryButton.addEventListener("click", () => {
@@ -393,7 +373,6 @@ retryButton.addEventListener("click", () => {
 // Работа 2.6.2. Переключение темы
 // =========================================
 
-// Получаем чекбокс
 const themeCheckbox =
     document.querySelector(".switch-checkbox");
 
@@ -414,15 +393,14 @@ try {
 // Функция переключения темы
 function applyTheme() {
 
-    // Проверяем состояние чекбокса
     if (themeCheckbox.checked) {
 
-        // Включаем светлую тему
+        // Светлая тема
         document.body.classList.remove("dark-theme");
 
     } else {
 
-        // Включаем тёмную тему
+        // Тёмная тема
         document.body.classList.add("dark-theme");
 
     }
@@ -439,7 +417,7 @@ themeCheckbox.addEventListener("change", () => {
 
     applyTheme();
 
-    // Сохраняем выбранную тему
+    // Сохраняем тему
     try {
 
         localStorage.setItem(
@@ -449,8 +427,7 @@ themeCheckbox.addEventListener("change", () => {
 
     } catch (error) {
 
-        // Переключение работает даже при
-        // недоступном localStorage
+        // Смена темы работает и без localStorage
 
     }
 
@@ -461,34 +438,28 @@ themeCheckbox.addEventListener("change", () => {
 // Бургер-меню и крестик
 // =========================================
 
-// Получаем кнопку бургера
 const burger = document.querySelector(".burger");
 
-// Получаем главное меню
 const mainNav = document.querySelector(".main-nav");
 
-// Определяем ширину мобильного экрана
-const mobileMedia = window.matchMedia("(max-width: 768px)");
+const mobileMedia =
+    window.matchMedia("(max-width: 768px)");
 
 
-// =========================================
 // Функция изменения состояния меню
-// =========================================
-
 function setMenuOpen(isOpen) {
 
-    // Добавляем или удаляем класс active
+    // Меняем классы кнопки и меню
     burger.classList.toggle("active", isOpen);
 
     mainNav.classList.toggle("active", isOpen);
 
-    // Обновляем состояние кнопки
+    // Обновляем атрибуты доступности
     burger.setAttribute(
         "aria-expanded",
         String(isOpen)
     );
 
-    // Обновляем название кнопки
     burger.setAttribute(
         "aria-label",
         isOpen ? "Закрыть меню" : "Открыть меню"
@@ -505,26 +476,18 @@ function closeMenu() {
 }
 
 
-// =========================================
 // Открытие и закрытие меню при нажатии
-// =========================================
-
 burger.addEventListener("click", () => {
 
-    // Проверяем текущее состояние меню
     const isOpen =
         burger.getAttribute("aria-expanded") === "true";
 
-    // Изменяем состояние на противоположное
     setMenuOpen(!isOpen);
 
 });
 
 
-// =========================================
-// Закрытие меню при выборе пункта
-// =========================================
-
+// Закрытие при выборе пункта меню
 mainNav.querySelectorAll(".main-nav__item")
     .forEach((link) => {
 
@@ -533,10 +496,7 @@ mainNav.querySelectorAll(".main-nav__item")
     });
 
 
-// =========================================
-// Закрытие меню при нажатии вне него
-// =========================================
-
+// Закрытие при нажатии вне меню
 document.addEventListener("click", (e) => {
 
     if (
@@ -551,10 +511,7 @@ document.addEventListener("click", (e) => {
 });
 
 
-// =========================================
-// Закрытие меню при нажатии Escape
-// =========================================
-
+// Закрытие при нажатии Escape
 document.addEventListener("keydown", (e) => {
 
     if (
@@ -571,10 +528,7 @@ document.addEventListener("keydown", (e) => {
 });
 
 
-// =========================================
 // Закрытие меню при увеличении экрана
-// =========================================
-
 mobileMedia.addEventListener("change", (e) => {
 
     if (!e.matches) {
@@ -587,10 +541,7 @@ mobileMedia.addEventListener("change", (e) => {
 
 
 // =========================================
-// Первоначальная загрузка данных
+// Первоначальная загрузка навыков
 // =========================================
-
-// Загружаем навыки с сервера после настройки
-// всех обработчиков событий
 
 skills.getData(skillsUrl);
