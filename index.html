@@ -1,5 +1,7 @@
+
 <!DOCTYPE html>
 <html lang="ru">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,46 +12,69 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap"
+        rel="stylesheet"
+    >
 
     <link rel="stylesheet" href="css/style.css">
+
+    <!-- Подключение скрипта через defer -->
+    <script src="js/script.js" defer></script>
+
 </head>
 
 <body class="dark-theme">
 
     <div class="container">
 
+        <!-- Шапка сайта -->
         <header class="main-header">
 
-            <div class="main-header-wrap">
+            <img
+                class="main-logo"
+                src="img/main-logo.svg"
+                alt="Логотип"
+                width="60"
+                height="60"
+            >
 
-                <img
-                    class="main-logo"
-                    src="img/main-logo.svg"
-                    alt="Логотип"
-                    width="60"
-                    height="60"
-                >
+            <!-- Кнопка бургер-меню -->
+            <button
+                class="burger"
+                type="button"
+                aria-label="Открыть меню"
+                aria-expanded="false"
+                aria-controls="main-nav"
+            >
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
 
-                <button
-                    class="nav-btn nav-btn_close"
-                    type="button"
-                    aria-label="Закрыть меню"
-                    aria-controls="main-nav"
-                    aria-expanded="true"
-                ></button>
+            <!-- Главное меню -->
+            <nav
+                class="main-nav"
+                id="main-nav"
+                aria-label="Основное меню"
+            >
 
-            </div>
+                <a class="main-nav__item" href="#about">
+                    Обо мне
+                </a>
 
-            <nav id="main-nav" class="main-nav" aria-label="Основное меню">
+                <a class="main-nav__item" href="#skills">
+                    Навыки
+                </a>
 
-                <a class="main-nav__item" href="#about">Обо мне</a>
+                <a class="main-nav__item" href="#interests">
+                    Интересы
+                </a>
 
-                <a class="main-nav__item" href="#skills">Навыки</a>
-
-                <a class="main-nav__item" href="#interests">Интересы</a>
-
-                <a class="main-nav__item" href="#contacts">Контакты</a>
+                <a class="main-nav__item" href="#contacts">
+                    Контакты
+                </a>
 
             </nav>
 
@@ -57,6 +82,7 @@
 
         <main class="main-content">
 
+            <!-- Имя, профессия и фотография -->
             <section class="intro">
 
                 <div class="intro-title">
@@ -77,6 +103,7 @@
 
             </section>
 
+            <!-- Обо мне -->
             <section id="about" class="about-me">
 
                 <h2>Пара слов обо мне</h2>
@@ -99,6 +126,7 @@
 
             </section>
 
+            <!-- Навыки -->
             <section id="skills" class="skills">
 
                 <div class="skills-header">
@@ -131,10 +159,12 @@
 
                 </div>
 
+                <!-- Сообщение о загрузке -->
                 <p class="skills-loading" role="status">
                     Загрузка навыков...
                 </p>
 
+                <!-- Сообщение об ошибке -->
                 <div class="skills-error" hidden>
 
                     <p role="alert">
@@ -142,16 +172,21 @@
                         Попробуйте ещё раз.
                     </p>
 
-                    <button class="retry-btn" type="button">
+                    <button
+                        class="retry-btn"
+                        type="button"
+                    >
                         Повторить загрузку
                     </button>
 
                 </div>
 
+                <!-- Список навыков из JSON -->
                 <dl class="skill-list"></dl>
 
             </section>
 
+            <!-- Интересы -->
             <section id="interests" class="interests">
 
                 <h2>Мои интересы</h2>
@@ -169,6 +204,7 @@
 
             </section>
 
+            <!-- Контакты -->
             <section id="contacts" class="contacts">
 
                 <h2>Мои контакты</h2>
@@ -199,9 +235,11 @@
 
                 </ul>
 
+                <!-- Социальные сети -->
                 <ul class="social-list">
 
                     <li>
+
                         <a
                             class="social-link social-vk"
                             href="https://vk.com/"
@@ -209,9 +247,11 @@
                             rel="noopener noreferrer"
                             aria-label="ВКонтакте"
                         ></a>
+
                     </li>
 
                     <li>
+
                         <a
                             class="social-link social-telegram"
                             href="https://t.me/"
@@ -219,9 +259,11 @@
                             rel="noopener noreferrer"
                             aria-label="Telegram"
                         ></a>
+
                     </li>
 
                     <li>
+
                         <a
                             class="social-link social-github"
                             href="https://github.com/"
@@ -229,6 +271,7 @@
                             rel="noopener noreferrer"
                             aria-label="GitHub"
                         ></a>
+
                     </li>
 
                 </ul>
@@ -239,6 +282,7 @@
 
     </div>
 
+    <!-- Футер -->
     <footer class="main-footer">
 
         <div class="container footer-container">
@@ -249,6 +293,7 @@
 
     </footer>
 
+    <!-- Переключатель светлой и тёмной темы -->
     <label class="switch">
 
         <input
@@ -261,7 +306,6 @@
 
     </label>
 
-    <script src="js/script.js"></script>
-
 </body>
+
 </html>
