@@ -20,9 +20,8 @@
 
     <link rel="stylesheet" href="css/style.css">
 
-    <!-- Подключение скрипта через defer -->
+    <!-- Подключение JavaScript через defer -->
     <script src="js/script.js" defer></script>
-
 </head>
 
 <body class="dark-theme">
@@ -40,7 +39,7 @@
                 height="60"
             >
 
-            <!-- Кнопка бургер-меню -->
+            <!-- Бургер и крестик -->
             <button
                 class="burger"
                 type="button"
@@ -48,9 +47,9 @@
                 aria-expanded="false"
                 aria-controls="main-nav"
             >
-                <span></span>
-                <span></span>
-                <span></span>
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
             </button>
 
             <!-- Главное меню -->
@@ -133,6 +132,7 @@
 
                     <h2>Мои навыки</h2>
 
+                    <!-- Работа 2.4.1. Сортировка навыков -->
                     <div class="skills-sort">
 
                         <span>Сортировать:</span>
@@ -141,6 +141,7 @@
                             class="sort-btn"
                             type="button"
                             data-type="name"
+                            aria-pressed="false"
                             disabled
                         >
                             по названию
@@ -150,6 +151,7 @@
                             class="sort-btn"
                             type="button"
                             data-type="level"
+                            aria-pressed="false"
                             disabled
                         >
                             по уровню
@@ -159,29 +161,25 @@
 
                 </div>
 
-                <!-- Сообщение о загрузке -->
+                <!-- Работа 2.7. Загрузка данных -->
                 <p class="skills-loading" role="status">
                     Загрузка навыков...
                 </p>
 
-                <!-- Сообщение об ошибке -->
+                <!-- Обработка ошибки загрузки -->
                 <div class="skills-error" hidden>
 
                     <p role="alert">
                         Не удалось загрузить список навыков.
-                        Попробуйте ещё раз.
                     </p>
 
-                    <button
-                        class="retry-btn"
-                        type="button"
-                    >
+                    <button class="retry-btn" type="button">
                         Повторить загрузку
                     </button>
 
                 </div>
 
-                <!-- Список навыков из JSON -->
+                <!-- Список генерируется после загрузки JSON -->
                 <dl class="skill-list"></dl>
 
             </section>
@@ -293,7 +291,7 @@
 
     </footer>
 
-    <!-- Переключатель светлой и тёмной темы -->
+    <!-- Работа 2.6.2. Переключатель темы -->
     <label class="switch">
 
         <input
@@ -302,9 +300,13 @@
             aria-label="Светлая тема"
         >
 
-        <span class="switch-slider"></span>
+        <span class="switch-slider" aria-hidden="true"></span>
 
     </label>
+
+    <noscript>
+        Для загрузки навыков и работы меню включите JavaScript.
+    </noscript>
 
 </body>
 
